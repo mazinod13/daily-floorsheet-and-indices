@@ -5,12 +5,12 @@ Exchange, committed automatically after market close.
 
 <!-- BEGIN GENERATED -->
 
-**Latest trading day:** `2026-12-01`  
-**NEPSE Index:** 2,628.51 ▲ +0.45%  
-**Trades that session:** 44,840  
-**Indices recorded:** 17 (4 main + 13 sub)  
-**Trading days archived:** 54 (from `2026-08-26`)  
-**Last updated:** 2026-12-02T06:21:39Z (2026-12-02 12:06 NPT)
+**Latest trading day:** `2026-12-02`
+**NEPSE Index:** 2,631.65 ▲ +0.11%
+**Trades that session:** 48,001
+**Indices recorded:** 17 (4 main + 13 sub)
+**Trading days archived:** 55 (from `2026-08-26`)
+**Last updated:** 2026-12-03T05:57:17Z (2026-12-03 11:42 NPT)
 
 <!-- END GENERATED -->
 
@@ -24,10 +24,14 @@ Exchange, committed automatically after market close.
 Files are named by the business date NEPSE assigns the session, not by the date
 the job happened to run. A missing date means the market did not trade.
 
+Three sessions the job failed to capture — `2026-11-30`, `2026-12-01` and
+`2026-12-02` — were backfilled by hand from a separate floorsheet export. See
+[Backfilled days](#backfilled-days) for how they differ.
+
 This repo only grows forward from its first run. For everything before that, see
 [Historical data](#historical-data) below.
 
-Sessions run Sunday–Thursday and close at 15:00 NPT. A full day is around 60,000
+Sessions run Monday–Friday and close at 15:00 NPT. A full day is around 60,000
 trades, roughly 12 MB of CSV.
 
 ## Historical data
@@ -92,17 +96,32 @@ market is open.
 
 ## Index columns
 
-`businessDate`, `indexId`, `indexCode`, `indexName`, `isSubIndex`, `close`,
-`previousClose`, `change`, `perChange`, `high`, `low`, `fiftyTwoWeekHigh`,
-`fiftyTwoWeekLow`, `sector`, `baseYearMarketCapitalization`, `generatedTime`
+`businessDate`, `indexId`, `indexCode`, `indexName`, `isSubIndex`, `open`,
+`high`, `low`, `close`, `previousClose`, `change`, `perChange`,
+`fiftyTwoWeekHigh`, `fiftyTwoWeekLow`, `turnoverValue`, `turnoverVolume`,
+`totalTransaction`, `sector`, `baseYearMarketCapitalization`
 
 Seventeen rows per day: four main indices (`isSubIndex` = 0) — NEPSE Index,
 Sensitive, Float, Sensitive Float — and thirteen sector sub-indices
 (`isSubIndex` = 1) such as Banking, HydroPower, Life Insurance.
 
-Sub-indices are served with a reduced field set, so `high`, `low`,
-`fiftyTwoWeekHigh` and `fiftyTwoWeekLow` are empty on those rows. `sector` is
-`ALL` for the four main indices and names the sector for the rest.
+Every column is filled for all seventeen rows. `sector` is `ALL` for the four
+main indices and names the sector for the rest.
+
+## Backfilled days
+
+`2026-11-30`, `2026-12-01` and `2026-12-02` were not captured by the job and
+were rebuilt from a manual export, then converted to the columns above. They
+match the other days except:
+
+- `tradeBookId` is empty — the export does not carry it.
+- `tradeTime` is to the second (`2026-12-02T11:03:10`), without the
+  microseconds NEPSE's own feed includes.
+- `securityName`, `stockId` and broker names were filled in from earlier days
+  and NEPSE's security list, since the export has only symbols and member IDs.
+
+The index files for those days are complete and match the API's values; each
+day's `previousClose` reconciles with the stored close of the session before.
 
 ## Reading it
 
