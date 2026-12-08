@@ -5,12 +5,12 @@ Exchange, committed automatically after market close.
 
 <!-- BEGIN GENERATED -->
 
-**Latest trading day:** `2026-12-07`  
-**NEPSE Index:** 2,596.16 ▼ -0.48%  
-**Trades that session:** 41,260  
+**Latest trading day:** `2026-12-08`  
+**NEPSE Index:** 2,598.08 ▲ +0.07%  
+**Trades that session:** 40,341  
 **Indices recorded:** 17 (4 main + 13 sub)  
-**Trading days archived:** 58 (from `2026-08-26`)  
-**Last updated:** 2026-12-08T00:01:27Z (2026-12-08 05:46 NPT)
+**Trading days archived:** 59 (from `2026-08-26`)  
+**Last updated:** 2026-12-08T11:15:32Z (2026-12-08 17:00 NPT)
 
 <!-- END GENERATED -->
 
